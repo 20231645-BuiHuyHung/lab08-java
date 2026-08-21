@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                template="/template/layout.xhtml">
+    <ui:define name="title">Danh sách sinh viên JSF</ui:define>
+    <ui:define name="content">
+        <div class="page-title">Danh sách sinh viên</div>
+
+        <h:messages globalOnly="true" layout="list" styleClass="global-messages" />
+
+        <div class="card">
+            <h:head>
+    <title>Danh sách sinh viên</title>
+    <h:outputStylesheet library="css" name="styles.css"/>
+</h:head>
+            <h:form>
+                <div class="form-row" style="display:flex;gap:10px;align-items:flex-end;margin-bottom:0;">
+                    <div style="flex:1;">
+                        <h:outputLabel for="kw" value="Tìm theo họ tên hoặc lớp" />
+                        <h:inputText id="kw" styleClass="form-control" style="max-width:100%;"
+                                     value="#{sinhVienBean.keyword}" />
+                    </div>
+                    <h:commandButton value="Tìm kiếm" styleClass="btn btn-primary"
+                                     action="#{sinhVienBean.timKiem}" />
+                </div>
+            </h:form>
+        </div>
+
+        <div class="card">
+            <h:form>
+                <h:dataTable value="#{sinhVienBean.dsSinhVien}" var="sv" styleClass="styled-table">
+                    <h:column><f:facet name="header">ID</f:facet>#{sv.id}</h:column>
+                    <h:column><f:facet name="header">Mã SV</f:facet>#{sv.maSinhVien}</h:column>
+                    <h:column><f:facet name="header">Họ tên</f:facet>#{sv.hoTen}</h:column>
+                    <h:column><f:facet name="header">Email</f:facet>#{sv.email}</h:column>
+                    <h:column><f:facet name="header">Lớp</f:facet>#{sv.lop}</h:column>
+                    <h:column>
+                        <f:facet name="header">Thao tác</f:facet>
+                        <h:commandButton value="Sửa" styleClass="btn btn-edit"
+                                         action="#{sinhVienBean.edit(sv.id)}" />
+                        <h:commandButton value="Xóa" styleClass="btn btn-danger"
+                                         action="#{sinhVienBean.delete(sv.id)}" />
+                    </h:column>
+                </h:dataTable>
+            </h:form>
+        </div>
+
+        <h:link outcome="sinhvien-form" value="+ Thêm sinh viên" styleClass="btn btn-primary" />
+    </ui:define>
+</ui:composition>

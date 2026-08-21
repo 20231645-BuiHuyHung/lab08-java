@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                template="/template/layout.xhtml">
+    <ui:define name="title">Bài 6 - Form Sách</ui:define>
+    <ui:define name="content">
+        <div class="page-title">Bài 6 - Form Sách (JSF)</div>
+
+        <h:messages globalOnly="true" layout="list" styleClass="global-messages" />
+
+        <div class="card">
+            <h:form>
+                <div class="form-row">
+                    <h:outputLabel for="ten" value="Tên sách" />
+                    <h:inputText id="ten" styleClass="form-control" value="#{sachBean.sach.tenSach}" />
+                    <h:message for="ten" styleClass="field-error" />
+                </div>
+                <div class="form-row">
+                    <h:outputLabel for="tacgia" value="Tác giả" />
+                    <h:inputText id="tacgia" styleClass="form-control" value="#{sachBean.sach.tacGia}" />
+                    <h:message for="tacgia" styleClass="field-error" />
+                </div>
+                <div class="form-row">
+                    <h:outputLabel for="nam" value="Năm xuất bản" />
+                    <h:inputText id="nam" styleClass="form-control" value="#{sachBean.sach.namXuatBan}">
+                        <f:convertNumber integerOnly="true" />
+                    </h:inputText>
+                    <h:message for="nam" styleClass="field-error" />
+                </div>
+                <h:commandButton value="Lưu sách" styleClass="btn btn-primary" action="#{sachBean.save}" />
+            </h:form>
+        </div>
+
+        <div class="page-title" style="font-size:18px;">Danh sách sách</div>
+        <div class="card">
+            <h:form>
+                <h:dataTable value="#{sachBean.dsSach}" var="s" styleClass="styled-table">
+                    <h:column><f:facet name="header">ID</f:facet>#{s.id}</h:column>
+                    <h:column><f:facet name="header">Tên sách</f:facet>#{s.tenSach}</h:column>
+                    <h:column><f:facet name="header">Tác giả</f:facet>#{s.tacGia}</h:column>
+                    <h:column><f:facet name="header">Năm XB</f:facet>#{s.namXuatBan}</h:column>
+                    <h:column>
+                        <f:facet name="header">Thao tác</f:facet>
+                        <h:commandButton value="Xóa" styleClass="btn btn-danger" action="#{sachBean.delete(s.id)}" />
+                    </h:column>
+                </h:dataTable>
+            </h:form>
+        </div>
+    </ui:define>
+</ui:composition>

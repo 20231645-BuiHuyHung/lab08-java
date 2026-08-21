@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:ui="jakarta.faces.facelets">
+<h:head>
+    <title><ui:insert name="title">Lab 8 - JSF</ui:insert></title>
+    <h:outputStylesheet library="css" name="styles.css" />
+</h:head>
+<h:body>
+    <ui:include src="/template/header.xhtml" />
+    <ui:include src="/template/menu.xhtml" />
+
+    <div class="page-content">
+        <ui:insert name="content">Nội dung trang</ui:insert>
+    </div>
+
+    <ui:include src="/template/footer.xhtml" />
+</h:body>
+</html>

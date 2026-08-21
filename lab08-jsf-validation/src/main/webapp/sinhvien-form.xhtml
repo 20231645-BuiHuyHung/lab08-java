@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                template="/template/layout.xhtml">
+    <ui:define name="title">Form sinh viên JSF</ui:define>
+    <ui:define name="content">
+        <div class="page-title">#{sinhVienBean.editMode ? 'Sửa sinh viên' : 'Thêm sinh viên'}</div>
+
+        <h:messages globalOnly="true" layout="list" styleClass="global-messages" />
+
+        <div class="card">
+            <h:form>
+                <div class="form-row">
+                    <h:outputLabel for="ma" value="Mã sinh viên" />
+                    <h:inputText id="ma" styleClass="form-control"
+                                 value="#{sinhVienBean.sinhVien.maSinhVien}" required="true"
+                                 requiredMessage="Mã sinh viên bắt buộc nhập" />
+                    <h:message for="ma" styleClass="field-error" />
+                </div>
+
+                <div class="form-row">
+                    <h:outputLabel for="hoten" value="Họ tên" />
+                    <h:inputText id="hoten" styleClass="form-control"
+                                 value="#{sinhVienBean.sinhVien.hoTen}" />
+                    <h:message for="hoten" styleClass="field-error" />
+                </div>
+
+                <div class="form-row">
+                    <h:outputLabel for="email" value="Email" />
+                    <h:inputText id="email" styleClass="form-control"
+                                 value="#{sinhVienBean.sinhVien.email}" />
+                    <h:message for="email" styleClass="field-error" />
+                </div>
+
+                <div class="form-row">
+                    <h:outputLabel for="lop" value="Lớp" />
+                    <h:selectOneMenu id="lop" styleClass="form-select"
+                                     value="#{sinhVienBean.sinhVien.lop}">
+                        <f:selectItem itemValue="" itemLabel="-- Chọn lớp --" />
+                        <f:selectItems value="#{sinhVienBean.danhSachLop}" />
+                    </h:selectOneMenu>
+                    <h:message for="lop" styleClass="field-error" />
+                </div>
+
+                <h:commandButton value="#{sinhVienBean.editMode ? 'Cập nhật' : 'Lưu sinh viên'}"
+                                 styleClass="btn btn-primary"
+                                 action="#{sinhVienBean.save}" />
+                <h:commandButton value="Hủy" styleClass="btn btn-secondary"
+                                 action="#{sinhVienBean.huy}" immediate="true" />
+            </h:form>
+        </div>
+
+        <h:link outcome="sinhvien-list" value="← Xem danh sách" />
+    </ui:define>
+</ui:composition>

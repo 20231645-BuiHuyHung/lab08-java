@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:ui="jakarta.faces.facelets"
+                template="/template/layout.xhtml">
+    <ui:define name="title">Bài 8 - Đăng nhập</ui:define>
+    <ui:define name="content">
+        <div class="page-title">Bài 8 - Đăng nhập (JSF)</div>
+
+        <h:messages globalOnly="true" layout="list" styleClass="global-messages" />
+
+        <div class="card" style="max-width:420px;">
+            <h:form>
+                <div class="form-row">
+                    <h:outputLabel for="user" value="Tên đăng nhập" />
+                    <h:inputText id="user" styleClass="form-control" value="#{loginBean.tenDangNhap}"
+                                 required="true" requiredMessage="Tên đăng nhập bắt buộc nhập" />
+                    <h:message for="user" styleClass="field-error" />
+                </div>
+                <div class="form-row">
+                    <h:outputLabel for="pass" value="Mật khẩu" />
+                    <h:inputSecret id="pass" styleClass="form-control" value="#{loginBean.matKhau}"
+                                   required="true" requiredMessage="Mật khẩu bắt buộc nhập" />
+                    <h:message for="pass" styleClass="field-error" />
+                </div>
+                <h:commandButton value="Đăng nhập" styleClass="btn btn-primary" action="#{loginBean.dangNhap}" />
+            </h:form>
+            <p style="margin-top:14px;color:#8492a6;font-size:13px;">Tài khoản mẫu: admin / 123456</p>
+        </div>
+    </ui:define>
+</ui:composition>
